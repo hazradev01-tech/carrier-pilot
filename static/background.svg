@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><radialGradient id="g"><stop stop-color="#00dc83" stop-opacity=".28"/><stop offset="1" stop-color="#001c16" stop-opacity="0"/></radialGradient><pattern id="p" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M90 0H0V90" fill="none" stroke="#6affb2" stroke-opacity=".045"/></pattern></defs>
+<rect width="1600" height="1000" fill="#031a16"/><rect width="1600" height="1000" fill="url(#p)"/>
+<circle cx="1190" cy="210" r="500" fill="url(#g)"/><circle cx="240" cy="780" r="450" fill="url(#g)"/>
+<g fill="none" stroke="#24e995" stroke-opacity=".12"><path d="M0 610L320 390 570 520 850 270 1170 420 1600 170"/><path d="M80 920L390 680 710 810 1000 590 1300 760 1570 560"/><circle cx="850" cy="270" r="220"/><circle cx="850" cy="270" r="320" stroke-dasharray="5 18"/></g>
+<g fill="#37ff9c" opacity=".45"><circle cx="320" cy="390" r="4"/><circle cx="570" cy="520" r="4"/><circle cx="850" cy="270" r="5"/><circle cx="1170" cy="420" r="4"/><circle cx="390" cy="680" r="4"/><circle cx="1000" cy="590" r="4"/><circle cx="1300" cy="760" r="4"/></g>
+</svg>
