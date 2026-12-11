@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Result · CareerPilot{% endblock %}
+
+{% block content %}
+
+<div class="section-head">
+    <div>
+        <p class="eyebrow">ANALYSIS COMPLETE</p>
+        <h1>Your match report.</h1>
+        <p class="muted">
+            A keyword comparison to help guide your next resume edit.
+        </p>
+    </div>
+
+    <a class="outline" href="/dashboard">
+        ← Dashboard
+    </a>
+</div>
+
+<section class="result-hero">
+
+    <div class="score-ring"
+         style="--score: {{ result.score }}%">
+
+        <div>
+            <strong>{{ result.score }}%</strong>
+            <small>KEYWORD MATCH</small>
+        </div>
+
+    </div>
+
+    <div>
+        <p class="eyebrow">YOUR RESULT</p>
+
+        <h2>
+            {% if result.score >= 75 %}
+                Strong keyword overlap
+            {% elif result.score >= 45 %}
+                A good starting point
+            {% else %}
+                Room to improve
+            {% endif %}
+        </h2>
+
+        <p class="muted">
+            {{ result.matched|length }}
+            matching terms identified in the job description.
+        </p>
+    </div>
+
+</section>
+
+<div class="content-grid">
+
+    <section class="glass-card">
+        <h2>Matched keywords</h2>
+
+        <div class="chips">
+            {% for word in result.matched %}
+                <span class="good">{{ word }}</span>
+            {% else %}
+                <p class="muted">No matches found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="glass-card">
+        <h2>Keywords to consider</h2>
+
+        <div class="chips">
+            {% for word in result.missing %}
+                <span class="missing">{{ word }}</span>
+            {% else %}
+                <p class="muted">
+                    No unmatched keywords found.
+                </p>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+
+<section class="glass-card tips">
+    <h2>Suggestions</h2>
+
+    <ul>
+        {% for tip in result.suggestions %}
+            <li>{{ tip }}</li>
+        {% else %}
+            <li>No suggestions available.</li>
+        {% endfor %}
+    </ul>
+</section>
+
+<p class="disclaimer">
+    This is a basic keyword-overlap score, not a hiring
+    prediction or a measure of skill. Only include skills
+    you genuinely have.
+</p>
+
+{% endblock %}
