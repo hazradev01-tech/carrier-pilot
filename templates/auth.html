@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Log in' if mode == 'login' else 'Create account' }} · CareerPilot{% endblock %}
+{% block content %}
+<section class="cp-auth-shell">
+  <div class="cp-auth-left">
+    <a class="cp-brand" href="/"><span class="cp-brand-mark">◆</span> Career<span>Pilot</span></a>
+    <div class="cp-auth-form-wrap">
+      <div class="cp-mobile-kicker">YOUR NEXT CHAPTER STARTS HERE</div>
+      <h1>{{ 'Welcome back' if mode == 'login' else 'Create Account' }}</h1>
+      <p class="cp-auth-subtitle">
+        {{ 'Already have an account?' if mode == 'register' else 'New to CareerPilot?' }}
+        <a href="{{ '/login' if mode == 'register' else '/register' }}">{{ 'Sign in' if mode == 'register' else 'Create an account' }}</a>
+      </p>
+
+      <form id="authForm" action="{{ url_for(mode) }}" method="post" class="cp-form">
+        {% if mode == 'register' %}
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required placeholder="Your full name">
+        {% endif %}
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="Email address">
+
+        {% if mode == 'register' %}
+        <label for="phone">Phone number <span class="cp-optional">Optional</span></label>
+        <div class="cp-phone-field">
+          <span class="cp-country-code">+91</span>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Phone number">
+        </div>
+        {% endif %}
+
+        <label for="password">Password</label>
+        <div class="cp-password-field">
+          <input id="password" name="password" type="password" autocomplete="{{ 'current-password' if mode == 'login' else 'new-password' }}" minlength="6" required placeholder="Password">
+          <button type="button" class="cp-show-password" aria-label="Show password" data-target="password">◉</button>
+        </div>
+
+        {% if mode == 'register' %}
+        <label for="confirmPassword">Confirm password</label>
+        <div class="cp-password-field">
+          <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="Confirm password">
+          <button type="button" class="cp-show-password" aria-label="Show confirm password" data-target="confirmPassword">◉</button>
+        </div>
+        {% endif %}
+
+        <div id="authError" class="cp-form-error" role="alert" aria-live="polite"></div>
+        <button class="cp-submit" type="submit">
+          {{ 'Sign In' if mode == 'login' else 'Sign Up' }} <span>→</span>
+        </button>
+      </form>
+
+      <p class="cp-terms">By continuing, you agree to use CareerPilot responsibly. Your resume data is handled according to the app's privacy policy.</p>
+    </div>
+    <div class="cp-left-footer">© {{ 2026 }} CareerPilot. All rights reserved.</div>
+  </div>
+
+  <aside class="cp-auth-right">
+    <div class="cp-support">✧ <span>Career support</span></div>
+    <div class="cp-showcase">
+      <div class="cp-dashboard-card">
+        <div class="cp-dash-top"><span>✦ Career insights</span><span class="cp-dash-dots">•••</span></div>
+        <div class="cp-dash-label">RESUME MATCH OVERVIEW</div>
+        <div class="cp-dash-metrics">
+          <div><small>SKILL MATCH</small><strong>86%</strong><em>↑ Strong match</em></div>
+          <div><small>KEYWORDS FOUND</small><strong>24</strong><em>Across your profile</em></div>
+        </div>
+        <div class="cp-chart">
+          <div class="cp-chart-grid"></div>
+          <svg viewBox="0 0 420 112" role="img" aria-label="Decorative rising career progress chart">
+            <path d="M0 88 C35 78 35 94 70 72 S115 81 145 58 S190 70 220 44 S270 59 300 31 S350 45 420 12" fill="none" stroke="#19b77c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M0 98 C35 88 35 104 70 82 S115 91 145 68 S190 80 220 54 S270 69 300 41 S350 55 420 22 L420 112 L0 112Z" fill="url(#cpFill)" opacity=".22"/>
+            <defs><linearGradient id="cpFill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#19b77c"/><stop offset="1" stop-color="#19b77c" stop-opacity="0"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="cp-dash-bottom"><span>Resume profile</span><b>On track <i>✓</i></b></div>
+      </div>
+      <div class="cp-floating-score"><strong>86%</strong><span>PROFILE MATCH</span><i>↗</i></div>
+    </div>
+    <div class="cp-promo-copy">
+      <h2>{{ 'Make your next move count' if mode == 'register' else 'Your career momentum continues' }}</h2>
+      <p>Turn your experience into a stronger story. Find skill gaps, sharpen your resume, and move toward the opportunities you want.</p>
+      <div class="cp-slider-dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="cp-right-glow"></div>
+  </aside>
+</section>
+<script src="{{ url_for('static', filename='js/auth-ui.js') }}" defer></script>
+{% endblock %}
