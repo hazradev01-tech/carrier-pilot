@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}AI Resume Analyzer · ResumeIQ{% endblock %}
+{% block content %}
+<section class="hero">
+<div class="hero-copy"><p class="eyebrow">CAREER INTELLIGENCE, MADE SIMPLE</p><h1>Analyze. Improve.<br><em>Get hired.</em></h1>
+<p class="lead">Compare your resume with a target job description, discover keyword gaps, and make your next application stronger.</p>
+<div class="feature-list"><span>✓ Keyword match analysis</span><span>✓ Personalized suggestions</span><span>✓ Secure user accounts</span><span>✓ Private admin dashboard</span></div>
+<a class="primary" href="{{ '/dashboard' if logged_in else '/register' }}">Get started <b>→</b></a></div>
+<div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="resume-card"><div class="resume-top">✳ RESUME IQ <small>PROFILE ANALYSIS</small></div><div class="resume-line wide"></div><div class="resume-line"></div><div class="resume-line short"></div><div class="score-bubble"><strong>92%</strong><small>MATCH SCORE</small></div><div class="check">✓</div></div><div class="floating-tag">✦ Smart keyword insights</div></div>
+</section>
+<section class="feature-cards"><article><b>01</b><h3>Upload your resume</h3><p>PDF, DOCX and TXT files supported.</p></article><article><b>02</b><h3>Compare the role</h3><p>Paste a job description to find matching and missing keywords.</p></article><article><b>03</b><h3>Improve with insight</h3><p>Get a score and practical suggestions for your next edit.</p></article></section>
+{% endblock %}
