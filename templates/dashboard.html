@@ -1,0 +1,134 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Dashboard · ResumeIQ{% endblock %}
+
+{% block content %}
+
+<div class="section-head">
+    <div>
+        <p class="eyebrow">YOUR WORKSPACE</p>
+        <h1>Hello, {{ user.get('name','there') }}.</h1>
+        <p class="muted">
+            Your resume analysis workspace and recent activity.
+        </p>
+    </div>
+
+    <span class="live-pill">● Account active</span>
+</div>
+
+<div class="stat-grid">
+
+    <div class="stat">
+        <small>Total analyses</small>
+        <strong>{{ user.get('total_analyses',0) }}</strong>
+    </div>
+
+    <div class="stat">
+        <small>Account</small>
+        <strong class="small-stat">
+            {{ user.get('email','') }}
+        </strong>
+    </div>
+
+    <div class="stat">
+        <small>Member since</small>
+        <strong class="small-stat">
+            {{ (user.get('created_at','')[:10]) or '—' }}
+        </strong>
+    </div>
+
+</div>
+
+<section class="content-grid">
+
+    <div class="glass-card">
+
+        <h2>Analyze a resume</h2>
+
+        <p class="muted">
+            Upload your resume and paste the target job description.
+        </p>
+
+        <form
+            action="/analyze"
+            method="post"
+            enctype="multipart/form-data"
+            id="analyzeForm"
+        >
+
+            <label>
+                Resume file
+
+                <input
+                    type="file"
+                    name="resume"
+                    accept=".pdf,.docx,.txt"
+                    required
+                >
+            </label>
+
+            <label>
+                Job description
+
+                <textarea
+                    name="job_description"
+                    rows="7"
+                    placeholder="Paste the job description here..."
+                    required
+                ></textarea>
+            </label>
+
+            <button class="primary" type="submit">
+                Analyze resume →
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="glass-card">
+
+        <h2>Recent analysis</h2>
+
+        {% if history %}
+
+            <div class="history-list">
+
+                {% for item in history %}
+
+                    <div class="history-row">
+
+                        <span>
+                            <b>
+                                {{ item.get('filename','Resume') }}
+                            </b>
+
+                            <small>
+                                {{ item.get('created_at','')[:16].replace('T',' ') }}
+                            </small>
+                        </span>
+
+                        <strong>
+                            {{ item.get('score',0) }}%
+                        </strong>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="empty">
+                Your completed analyses will appear here.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}
